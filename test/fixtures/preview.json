@@ -1,0 +1,67 @@
+{
+  "browse": {
+    "resource": "Scope1",
+    "folder": "",
+    "source": "Google Drive",
+    "asOf": "2026-12-01T09:00:00Z",
+    "status": "ok",
+    "version": "folderV1",
+    "items": [
+      {
+        "id": "File1",
+        "version": "revA",
+        "title": "Review",
+        "type": "file",
+        "detail": "12 B",
+        "modified": "2026-12-01T09:00:00Z",
+        "path": "File1",
+        "size": 12,
+        "mimeType": "text/plain",
+        "downloadable": true,
+        "exportFormats": []
+      },
+      {
+        "id": "File2",
+        "version": "revB",
+        "title": "Review",
+        "type": "file",
+        "detail": "2026-12-01T09:00:00Z",
+        "modified": "2026-12-01T09:00:00Z",
+        "path": "File2",
+        "mimeType": "application/vnd.google-apps.document",
+        "downloadable": false,
+        "exportFormats": [
+          "pdf",
+          "docx"
+        ]
+      },
+      {
+        "id": "F2",
+        "title": "Minutes",
+        "version": "revC",
+        "modified": "2026-12-01T09:00:00Z",
+        "detail": "2026-12-01T09:00:00Z",
+        "type": "folder",
+        "downloadable": false,
+        "exportFormats": [],
+        "mimeType": "application/vnd.google-apps.folder",
+        "path": "F2"
+      }
+    ],
+    "canAdd": true
+  },
+  "list": {
+    "items": [
+      {
+        "name": "Report.txt",
+        "size": 12,
+        "kind": "external",
+        "mediaType": "text/plain",
+        "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "offset": 1,
+    "more": false,
+    "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  }
+}

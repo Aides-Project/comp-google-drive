@@ -1,0 +1,680 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.files.name",
+  "accessibility": "@l10n:view.files.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "folder": "",
+    "query": "",
+    "offset": 0,
+    "localOffset": 0,
+    "page": 1
+  },
+  "dataSources": [
+    {
+      "id": "browse",
+      "operation": "browse",
+      "name": "@l10n:op.browse",
+      "input": {
+        "folder": "$state.folder",
+        "query": "$state.query",
+        "offset": "$state.offset"
+      }
+    },
+    {
+      "id": "list",
+      "operation": "list",
+      "name": "@l10n:op.list",
+      "input": {
+        "offset": "$state.localOffset",
+        "limit": 50
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "details",
+      "operation": "details",
+      "name": "@l10n:op.details",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:op.preview",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "download",
+      "operation": "download",
+      "name": "@l10n:op.download",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$row.title",
+        "directory": "$data.list.directory"
+      }
+    },
+    {
+      "id": "exportpdf",
+      "operation": "export",
+      "name": "@l10n:op.exportpdf",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$row.title",
+        "directory": "$data.list.directory",
+        "format": "pdf"
+      }
+    },
+    {
+      "id": "exportdocx",
+      "operation": "export",
+      "name": "@l10n:op.exportdocx",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$row.title",
+        "directory": "$data.list.directory",
+        "format": "docx"
+      }
+    },
+    {
+      "id": "exportxlsx",
+      "operation": "export",
+      "name": "@l10n:op.exportxlsx",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$row.title",
+        "directory": "$data.list.directory",
+        "format": "xlsx"
+      }
+    },
+    {
+      "id": "exportpptx",
+      "operation": "export",
+      "name": "@l10n:op.exportpptx",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$row.title",
+        "directory": "$data.list.directory",
+        "format": "pptx"
+      }
+    },
+    {
+      "id": "read",
+      "operation": "read",
+      "name": "@l10n:op.read",
+      "input": {
+        "handle": "$row.handle"
+      }
+    },
+    {
+      "id": "upload",
+      "operation": "upload",
+      "name": "@l10n:op.upload",
+      "input": {
+        "resource": "$data.browse.resource",
+        "folder": "$data.browse.folder",
+        "folderVersion": "$data.browse.version",
+        "handle": "$result.handle",
+        "name": "$result.name",
+        "digest": "$result.digest"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:scope"
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:query"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.status"
+            },
+            {
+              "type": "text",
+              "source": "browse",
+              "title": "@l10n:field.status",
+              "fields": [
+                "status"
+              ],
+              "columns": {
+                "status": {
+                  "label": "@l10n:field.status"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.asOf"
+            },
+            {
+              "type": "text",
+              "source": "browse",
+              "title": "@l10n:field.asOf",
+              "fields": [
+                "asOf"
+              ],
+              "columns": {
+                "asOf": {
+                  "label": "@l10n:field.asOf",
+                  "format": "dateTime",
+                  "timeZone": "local"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.retryAfter"
+            },
+            {
+              "type": "text",
+              "source": "browse",
+              "title": "@l10n:field.retryAfter",
+              "fields": [
+                "retryAfter"
+              ],
+              "columns": {
+                "retryAfter": {
+                  "label": "@l10n:field.retryAfter"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "browse",
+      "title": "@l10n:op.browse",
+      "fields": [
+        "title",
+        "modified",
+        "type",
+        "size",
+        "id",
+        "version"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "modified": {
+          "label": "@l10n:field.modified",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "type": {
+          "label": "@l10n:field.type"
+        },
+        "size": {
+          "label": "@l10n:field.size",
+          "format": "decimal",
+          "scale": 0
+        },
+        "id": {
+          "label": "@l10n:field.id",
+          "detail": true
+        },
+        "version": {
+          "label": "@l10n:field.version",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:op.details",
+          "action": "details"
+        },
+        {
+          "type": "number",
+          "id": "page",
+          "title": "@l10n:page",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:op.preview",
+              "action": "preview"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:op.download",
+              "action": "download"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:op.exportpdf",
+              "action": "exportpdf"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:op.exportdocx",
+              "action": "exportdocx"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:op.exportxlsx",
+              "action": "exportxlsx"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:op.exportpptx",
+              "action": "exportpptx"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "details",
+          "itemsKey": "summary",
+          "fields": [
+            "status",
+            "asOf",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "details",
+          "itemsKey": "items",
+          "fields": [
+            "title",
+            "mimeType",
+            "modified",
+            "size",
+            "id",
+            "version",
+            "path",
+            "downloadable",
+            "exportFormats"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "mimeType": {
+              "label": "@l10n:field.mimeType"
+            },
+            "modified": {
+              "label": "@l10n:field.modified",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "size": {
+              "label": "@l10n:field.size",
+              "format": "decimal",
+              "scale": 0
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            },
+            "version": {
+              "label": "@l10n:field.version"
+            },
+            "path": {
+              "label": "@l10n:field.path"
+            },
+            "downloadable": {
+              "label": "@l10n:field.downloadable"
+            },
+            "exportFormats": {
+              "label": "@l10n:field.exportFormats"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "preview",
+          "fields": [
+            "name",
+            "size",
+            "mediaType"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size",
+              "format": "decimal",
+              "scale": 0
+            },
+            "mediaType": {
+              "label": "@l10n:field.mediaType"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "download",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "exportpdf",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "exportdocx",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "exportxlsx",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "exportpptx",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:save.help"
+    },
+    {
+      "type": "group",
+      "id": "uploads",
+      "title": "@l10n:uploads",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:upload.help"
+        },
+        {
+          "type": "list",
+          "source": "list",
+          "title": "@l10n:op.list",
+          "fields": [
+            "name",
+            "size",
+            "mediaType"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size",
+              "format": "decimal",
+              "scale": 0
+            },
+            "mediaType": {
+              "label": "@l10n:field.mediaType"
+            }
+          },
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:op.read",
+              "action": "read"
+            },
+            {
+              "type": "result",
+              "action": "read",
+              "fields": [
+                "name",
+                "size",
+                "mediaType",
+                "digest"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:field.name"
+                },
+                "size": {
+                  "label": "@l10n:field.size",
+                  "format": "decimal",
+                  "scale": 0
+                },
+                "mediaType": {
+                  "label": "@l10n:field.mediaType"
+                },
+                "digest": {
+                  "label": "@l10n:field.digest"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "title": "@l10n:op.upload",
+              "action": "upload"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "upload",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "asOf",
+        "digest"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "upload",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "version",
+        "size",
+        "modified"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        },
+        "size": {
+          "label": "@l10n:field.size",
+          "format": "decimal",
+          "scale": 0
+        },
+        "modified": {
+          "label": "@l10n:field.modified",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:recovery",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:states"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:conflict"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:agent"
+        }
+      ]
+    }
+  ]
+}
