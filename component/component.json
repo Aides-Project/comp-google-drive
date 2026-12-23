@@ -1,12 +1,23 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "google-drive",
+  "name": "Google Drive",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.1",
+  "description": "Browse authorized Google Drive files, save copies and export supported documents. Grant Agent access separately.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": ["Google Drive", "Docs", "Sheets", "Slides", "Google 云端硬盘", "谷歌云盘", "导出文档"],
+  "connectors": [
+    {
+      "id": "googledrive",
+      "name": "Google Drive files",
+      "entry": "connector/googledrive.json"
+    },
+    {
+      "id": "googledriveagent",
+      "name": "Google Drive for Agent",
+      "entry": "connector/googledriveagent.json",
+      "aliases": ["Find authorized Google Drive files", "搜索已授权的 Google 云端硬盘文件", "查阅谷歌云盘"]
+    }
   ]
 }

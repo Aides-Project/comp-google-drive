@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { cli } from './tools.mjs'
+import manifest from '../component/component.json' with {type:'json'}
+import contracts from './fixtures/contracts.json' with {type:'json'}
+
+const profiles = {
+  googledrive: ['browse','details','preview','download','export','upload','list','read'],
+  googledriveagent: ['find','details','extract']
+}
+
+test('The two connections use the reviewed host profiles with independent callers', () => {
+  assert.equal(manifest.id, 'google-drive')
+  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(profiles))
+  for (const {id, entry} of manifest.connectors) {
+    const source = JSON.parse(readFileSync(new URL('../component/' + entry, import.meta.url)))
+    const expected = JSON.parse(readFileSync(join(dirname(cli), '../conformance/drive', id + '.json')))
+    assert.deepEqual(source, expected)
+    assert.deepEqual(source.operations.map(op => op.id), profiles[id])
+    assert.deepEqual(source.connections.map(c => c.id), [id])
+    const agent = id === 'googledriveagent'
+    if (agent) assert.equal(source.resources, undefined)
+    for (const op of source.operations) {
+      const caller = agent ? 'agent' : 'view'
+      assert.deepEqual(op.availability, [caller])
+      assert.equal(op.input.additionalProperties, false)
+      if (op.execution.capability === 'service') {
+        assert.equal(op.connection, id)
+        assert.equal(op.execution.profile.id, id)
+        if (agent) assert.deepEqual(op.effects, ['read','outbound'])
+      } else {
+        assert.equal(agent, false)
+        assert.equal(op.execution.capability, 'file')
+        assert.equal(op.connection, undefined)
+      }
+      const cases = contracts.filter(c => c.connector === id && c.operation === op.id)
+      assert.ok(cases.some(c => c.caller === caller && c.expect === 'accept'))
+      assert.ok(cases.some(c => c.caller === caller && c.expect === 'deny'))
+      for (const denied of ['widget','automation','script',agent ? 'view' : 'agent']) {
+        assert.ok(cases.some(c => c.caller === denied && c.expect === 'deny'))
+      }
+    }
+  }
+})
