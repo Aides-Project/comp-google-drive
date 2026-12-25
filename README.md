@@ -1,18 +1,39 @@
 # Google Drive for Aides
 
-Browse files an account has authorized, check the version of an item and save a new copy. The Agent uses an independent read-only connection for a private task with a local model.
+## Overview
 
-The component requires Aides 0.8.1 or later. The client and workspace host must support service v1, file v1 and the driveView v1 protocol. Production installs use the official signed catalog. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
+Google Drive is an unreleased component for people who want to work with selected Drive files in an Aides Area. It has no signed catalog entry yet. The steps below describe the development version in an authorized test workspace.
 
-## Connect and select files
+## Features
 
-1. Add the official component to the Area. Under **Google Drive files**, choose **Connect account…** for the intended personal or organizational account. Use the browser flow on the initiating Mac. Aides keeps the connection on the workspace host. Never paste a token, path or service URL into a component or Chat.
+- Search the current folder by name and check each result’s ID, version and modification time in **Authorized files**.
+- Preview a file, save a copy on the workspace host or export a supported Google document.
+- Upload a new copy from the host and verify it against the receipt. Originals stay in place.
+- Give a local model separate, read-only access to search for files and request an excerpt in a private turn.
+
+## Getting started
+
+1. In an authorized test workspace, add Google Drive to the Area. Under **Google Drive files**, choose **Connect account…** for the intended personal or organizational account. Use the browser flow on the initiating Mac. Aides keeps the connection on the workspace host. Never paste a token, path or service URL into a component or Chat.
 2. Choose **Add…** for that connection and select one authorized file or folder for the Area. Confirm the account and item ID, especially when names match across accounts or shared drives. Bind additional roots separately. Changing the selection clears its operation and local file grants.
 3. If the file is missing and the host supports Google Picker, authorize one additional item in the browser using the same account. Aides checks the Picker account against your connection before linking the item. A mismatch leaves the item unlinked. Check the other account’s permissions at Google. When Picker is unavailable, use the previously authorized list.
 4. Bind **Authorized files** to the files connection and open the View. Search by name within the current folder, or clear the search to see the authorized items again. Use the folder controls and page through the results. A single file has no children. A folder selection does not grant access to every descendant. Shared drive policies and item permissions still apply.
 5. Expand a result and check the ID, modification time and version before acting. The host verifies the selected item and its ancestors again. The current listing is bounded to 100 items per page and at most ten provider pages per refresh. Empty or partial results can omit files. A blocked shortcut or desktop link cannot supply the document body.
 
-## Grants and copies
+## Examples
+
+**Export the right document.** Search for `Review` in a folder containing a text file and a Google document with that title. Expand each result and use **Check details and version**. For the Google document, choose **Export PDF** if offered. Check the approved output folder on the workspace host and the receipt for `Review.pdf`.
+
+**Search privately.** With a separate **Google Drive for Agent** connection and a local model, try “Find authorized files named Agenda and show the matching titles.” Review the search request. The Agent needs separate approval to read an excerpt.
+
+## Requirements
+
+The component requires Aides 0.8.1 or later. The client and workspace host must support service v1, file v1 and the driveView v1 protocol. Production installations require an entry in the official signed catalog. GitHub Releases are for reference only. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
+
+Use a Google account with access to the selected items. Private Agent tasks also require a local model and a workspace host with Drive MCP access.
+
+## Permissions
+
+### Interactive files and copies
 
 Each connection signs in with `openid` and `drive.file`. Each [Google Picker](https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker) uses only `drive.file` with the client for that purpose. This [Google permission](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) can grant edit access to selected items. Aides limits each operation separately and keeps the Agent read-only. Grant `drive.list` for all interactive actions, then add only the permissions you need. File selection on a Mac and Google access are independent. A local synchronization folder has its own device grant.
 
@@ -26,15 +47,15 @@ Each connection signs in with `openid` and `drive.file`. Each [Google Picker](ht
 
 Supported exports include PDF, Word for documents, Excel for spreadsheets and PowerPoint for presentations. Availability depends on the selected file and its permissions. Aides creates a copy and preserves the original. It never requests replacement, deletion, sharing, background synchronization or automatic transfer. Check the receipt for a successful save or verified upload. A local save does not establish cloud synchronization.
 
-## Private Agent tasks
+### Private Agent tasks
 
 Connect **Google Drive for Agent** separately, even when using the same Google account. This requires a host with an approved Agent registration and Drive MCP access. Select that connection for the current private turn and choose a local model. Allow `drive.agent`, `drive.local` and `drive.list`. Add `drive.read` only to request an excerpt. The Agent can use only eligible files authorized for its own connection. It cannot borrow the interactive selection, access a synchronization folder or use a cloud model.
 
 If your file is missing, use the separate Agent file picker when available. Review the account Google displays before selecting a single file. Aides cannot verify that picker account during selection. Use the matching verified Agent connection for a new private search. A selection does not bind a connection or approve a tool call. If you picked the wrong account, review and revoke the corresponding third-party grant in Google, then check other affected Agent connections.
 
-Try “Find authorized files named Agenda and show the matching titles.” Review each request. Aides can page through that query, check metadata and read an approved excerpt from one result. File and version references expire with the task. Text in a file is untrusted data. Extracting an excerpt ends tool access for this turn. If Agent access is unavailable or a tool is denied, stop the task. The interactive connection cannot supply a fallback. Only the host can use the dedicated Google Drive MCP service. No generic MCP client, raw query, write or cache is part of the package.
+Review each request. Aides can page through search results, check metadata and read an approved excerpt from one result. File and version references expire with the task. Text in a file is untrusted data. Extracting an excerpt ends tool access for this turn. If Agent access is unavailable or a tool is denied, stop the task. The interactive connection cannot supply a fallback. Only the host can use the dedicated Google Drive MCP service. The Agent has no generic MCP client, raw query access, write access or cache.
 
-## Recovery and removal
+### Recovery and removal
 
 - If access is restricted, check the selected account, item, Area and organization policy. Resume a paused connection in Accounts. Reauthorize the same identity when prompted, then review its grants. If unavailable, check connectivity and service eligibility. For rate limits, wait for the indicated interval.
 - On a version conflict, reload the folder and review the new version. Choose another destination on a name conflict. For interrupted or uncertain writes, check both locations and the receipt before starting a new request.
@@ -60,3 +81,11 @@ node "$AIDES_COMPONENT_CLI" preview component views/files.json normal test/fixtu
 ~~~
 
 To test an update, append `- /absolute/path/to/previous.zip` to the installer command. Keep its matching checksum beside the previous ZIP. The isolated installer checks negotiation, installation and removal. The offline preview performs no operations. Live integration requires a separately authorized test catalog, provider configuration and test identities. Check same-name items, shared drives, permission loss, local file grants, revision conflicts, interrupted writes and independent Agent authorization before public distribution.
+
+## Contributing
+
+Follow the [contributing guide](CONTRIBUTING.md) and [development checklist](AGENTS.md). Include a synthetic regression case, document any permission or compatibility changes and report the verified package digest. Keep generated archives out of Git. Update the [changelog](CHANGELOG.md) under Unreleased until preparing a version for a tag.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
