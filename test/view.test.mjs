@@ -76,12 +76,34 @@ test('Uploading uses only a checked host handle and current folder revision', ()
   }
 })
 
+test('Binding descriptions distinguish file access from private, local Agent tasks before sign-in', () => {
+  for (const [kind, entries] of [['connector', manifest.connectors], ['view', manifest.views]]) {
+    for (const {id, description} of entries) {
+      const key = kind + '.' + id + '.description'
+      // The native binding editor only displays a localized description when the manifest has one.
+      assert.ok(description)
+      assert.equal(en[key], description)
+      assert.match(zh[key], /\p{Script=Han}/u)
+    }
+  }
+  for (const [messages, restrictions] of [[en, [/read-only/, /private turn/, /local model/]], [zh, [/只读/, /私密回合/, /本地模型/]]]) {
+    for (const restriction of restrictions) {
+      assert.match(messages['connector.googledriveagent.description'], restriction)
+      assert.match(messages.agent, restriction)
+    }
+    assert.notEqual(messages['connector.googledrive.description'], messages['connector.googledriveagent.description'])
+  }
+  for (const key of ['scope','states','agent','conflict','save.help','upload.help']) {
+    assert.ok(layout.some(n => n.text === '@l10n:'+key))
+  }
+})
+
 test('Translated messages cover visible states, missing translations remain optional', t => {
   const {dir, run} = project(t)
   assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort())
   for (const key of ['status.ok','status.empty','status.partial','status.restricted','status.rateLimited',
     'status.unavailable','status.verified','status.pending','status.unknown','type.file','type.folder',
-    'downloadable.true','downloadable.false']) {
+    'kind.external','kind.managed','kind.staged','kind.directory','downloadable.true','downloadable.false']) {
     assert.ok(en['ui.'+key] && zh['ui.'+key])
   }
   writeFileSync(join(dir,'component/locales/fr.json'), JSON.stringify({'view.files.name':'Fichiers autorisés'}))
@@ -89,6 +111,7 @@ test('Translated messages cover visible states, missing translations remain opti
   for (const language of ['en','zh-Hans']) assert.deepEqual(coverage[language].missing, [])
   assert.equal(coverage.fr.translated, 1)
   assert.ok(coverage.fr.missing.includes('scope'))
+  assert.ok(coverage.fr.missing.includes('connector.googledriveagent.description'))
   const {scope, ...withoutScope} = en
   writeFileSync(join(dir,'component/locales/en.json'), JSON.stringify(withoutScope))
   assert.equal(run(['package'],1).ok,false)

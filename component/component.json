@@ -19,7 +19,8 @@
     {
       "id": "googledrive",
       "name": "Google Drive files",
-      "entry": "connector/googledrive.json"
+      "entry": "connector/googledrive.json",
+      "description": "Sign in and choose one authorized file or folder for this Area. Grant access to files on the workspace host separately."
     },
     {
       "id": "googledriveagent",
@@ -29,7 +30,8 @@
         "Find authorized Google Drive files",
         "搜索已授权的 Google 云端硬盘文件",
         "查阅谷歌云盘"
-      ]
+      ],
+      "description": "Sign in separately for read-only searches and approved excerpts. Select this connection in a private turn with a local model."
     }
   ],
   "views": [
@@ -39,7 +41,8 @@
       "entry": "views/files.json",
       "requires": [
         "connector:googledrive"
-      ]
+      ],
+      "description": "Choose a Google Drive files connection to browse its selection. Saving and uploading create new copies."
     }
   ]
 }
