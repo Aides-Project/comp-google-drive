@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Explain separate account and file selection for interactive access and private Agent tasks in English and Simplified Chinese.
+- Clarify host folder permissions, partial listings, account mismatches and recovery after an interrupted transfer.
+
 ## 1.0.0
 
 - Add the Authorized files View in English and Simplified Chinese with current-folder search, pagination, version checks and permission guidance.
