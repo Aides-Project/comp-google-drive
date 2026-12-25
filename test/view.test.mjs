@@ -118,7 +118,7 @@ test('Translated messages cover visible states, missing translations remain opti
 })
 
 test('The ZIP has six runtime files and requires both host operations and the Drive client protocol', t => {
-  const {run} = project(t)
+  const {dir,run} = project(t)
   const info = run(['inspect'])
   assert.deepEqual(info.hostRequirements,{service:1,file:1,driveView:1})
   assert.equal(info.hostOperations.length,11)
@@ -130,6 +130,8 @@ test('The ZIP has six runtime files and requires both host operations and the Dr
   assert.ok(contracts.cases >= 115)
   const archive = join('dist',run(['package']).filename)
   assert.equal(run(['verify', archive, archive+'.sha256']).sha256,contracts.sha256)
+  writeFileSync(join(dir,archive+'.sha256'), '0'.repeat(64))
+  assert.equal(run(['verify', archive, archive+'.sha256'],1).code, 'digest')
 })
 
 test('Reject old hosts, caller or origin substitutions, broadened access and private data sources', t => {
@@ -151,6 +153,12 @@ test('Reject old hosts, caller or origin substitutions, broadened access and pri
   reject('connector/googledriveagent.json', c => c.operations[0].availability.push('view'))
   reject('connector/googledriveagent.json', c => c.connections[0].origin = 'https://www.googleapis.com')
   reject('connector/googledriveagent.json', c => c.operations[0].execution.profile.id = 'googledrive')
+  reject('connector/googledriveagent.json', c => c.operations[2].execution.action = 'create')
+  reject('connector/googledriveagent.json', c => c.operations[2].effects = ['create','outbound'])
+  reject('connector/googledriveagent.json', c => c.resources = [{id:'folder',type:'directory'}])
+  reject('connector/googledriveagent.json', c => c.operations[0].output.properties.items.items.properties.fileId = {type:'string'})
+  reject('connector/googledrive.json', c => c.operations[0].input.properties.pickerClientID = {type:'string'})
+  reject('connector/googledrive.json', c => c.operations[0].execution.profile.id = 'googledriveagent')
   reject('views/files.json', p => p.dataSources[0].operation = 'extract')
   reject('views/files.json', p => delete p.actions[0].input.version)
 })

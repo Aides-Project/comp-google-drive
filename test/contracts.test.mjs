@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { cli } from './tools.mjs'
+import { cli, project } from './tools.mjs'
 import manifest from '../component/component.json' with {type:'json'}
 import contracts from './fixtures/contracts.json' with {type:'json'}
 
@@ -44,4 +44,21 @@ test('The two connections use the reviewed host profiles with independent caller
       }
     }
   }
+})
+
+test('Picker, OAuth and connection fields stay outside both operation contracts', t => {
+  const {dir,run} = project(t)
+  const cases = []
+  for (const [connector, operations] of Object.entries(profiles)) {
+    for (const operation of operations) {
+      const sample = contracts.find(c => c.connector === connector && c.operation === operation && c.expect === 'accept')
+      const {caller,input,output} = sample
+      for (const key of ['pickerClientID','picked_file_ids','account','connection','accessToken','scopes']) {
+        cases.push({connector,operation,caller,input:{...input,[key]:'unexpected'},expect:'deny'})
+        cases.push({connector,operation,caller,input,output:{...output,[key]:'unexpected'},expect:'deny'})
+      }
+    }
+  }
+  writeFileSync(join(dir,'denied.json'), JSON.stringify(cases))
+  assert.equal(run(['test','component','denied.json']).cases, cases.length)
 })
