@@ -2,7 +2,9 @@
 
 ## Overview
 
-Google Drive is an unreleased component for people who want to work with selected Drive files in an Aides Area. It has no signed catalog entry yet. The steps below describe the development version in an authorized test workspace.
+**Release pending.** Google Drive has no entry in the signed catalog. The public Aides 0.8.1 build (19) has no approved Google sign-in registration for either interactive access or Agent tasks. Neither connection can sign in, even if your Google account has access to the files.
+
+The following guide describes how to work with selected Drive files in an Aides Area in an authorized test workspace with the required host registrations.
 
 ## Features
 
@@ -13,7 +15,9 @@ Google Drive is an unreleased component for people who want to work with selecte
 
 ## Getting started
 
-1. In an authorized test workspace, add Google Drive to the Area. Under **Google Drive files**, choose **Connect account…** for the intended personal or organizational account. Use the browser flow on the initiating Mac. Aides keeps the connection on the workspace host. Never paste a token, path or service URL into a component or Chat.
+These steps require a test host approved for interactive Drive access.
+
+1. Add Google Drive to the Area. Under **Google Drive files**, choose **Connect account…** for the intended personal or organizational account. Use the browser flow on the initiating Mac. Aides keeps the connection on the workspace host. Never paste a token, path or service URL into a component or Chat.
 2. Choose **Add…** for that connection and select one authorized file or folder for the Area. Confirm the account and item ID, especially when names match across accounts or shared drives. Bind additional roots separately. Changing the selection clears its operation and local file grants.
 3. If the file is missing and the host supports Google Picker, authorize one additional item in the browser using the same account. Aides checks the Picker account against your connection before linking the item. A mismatch leaves the item unlinked. Check the other account’s permissions at Google. When Picker is unavailable, use the previously authorized list.
 4. Bind **Authorized files** to the files connection and open the View. Search by name within the current folder, or clear the search to see the authorized items again. Use the folder controls and page through the results. A single file has no children. A folder selection does not grant access to every descendant. Shared drive policies and item permissions still apply.
@@ -66,6 +70,8 @@ Review each request. Aides can page through search results, check metadata and r
 Use Node 24.12 or later and a reviewed Aides components checkout with the Drive contracts. Set AIDES_COMPONENT_CLI to the absolute path of its cli/index.mts. Keep checks and release workflows pinned to the same published revision.
 
 ~~~sh
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 for cmd in inspect validate locales test; do node "$AIDES_COMPONENT_CLI" "$cmd" || exit 1; done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'

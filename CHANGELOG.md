@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+**Release pending.** The public Aides build lacks the Google registrations for interactive and Agent sign-in. Google Drive has no signed catalog entry.
 
-Planned for 1.0.0.
+## 1.0.0
 
 ### Added
 
