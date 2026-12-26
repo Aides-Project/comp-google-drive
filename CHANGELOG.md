@@ -2,6 +2,13 @@
 
 **Release pending.** The public Aides build lacks the Google registrations for interactive and Agent sign-in. Google Drive has no signed catalog entry.
 
+## 1.1.0
+
+### Added
+
+- Show the status, names and item types from approved Agent searches and metadata checks in temporary private chat cards on the initiating device.
+- Require Aides 0.8.3 with chatSummary v1. Cards grant no additional access, open no files and save no copies in chat history.
+
 ## 1.0.0
 
 ### Added

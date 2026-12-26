@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "google-drive",
   "name": "Google Drive",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Browse authorized Google Drive files, save copies and export supported documents. Grant Agent access separately.",
   "license": "MIT",
   "keywords": [

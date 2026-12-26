@@ -13,7 +13,7 @@ const profiles = {
 
 test('The two connections use the reviewed host profiles with independent callers', () => {
   assert.equal(manifest.id, 'google-drive')
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(profiles))
   for (const {id, entry} of manifest.connectors) {
     const source = JSON.parse(readFileSync(new URL('../component/' + entry, import.meta.url)))
@@ -61,4 +61,33 @@ test('Picker, OAuth and connection fields stay outside both operation contracts'
   }
   writeFileSync(join(dir,'denied.json'), JSON.stringify(cases))
   assert.equal(run(['test','component','denied.json']).cases, cases.length)
+})
+
+test('Private search and details cover bilingual states without projecting references or excerpts', () => {
+  const page = JSON.parse(readFileSync(new URL('../component/views/files.json',import.meta.url)))
+  const locales = ['en','zh-Hans'].map(locale =>
+    JSON.parse(readFileSync(new URL('../component/locales/'+locale+'.json',import.meta.url))))
+  for (const {connector,operation,fields} of page.chat) {
+    const samples = contracts.filter(c => c.connector === connector && c.operation === operation)
+    const results = samples.filter(c => c.expect === 'accept').map(c => c.output)
+    for (const status of ['ok','empty','restricted','rateLimited','unavailable']) {
+      assert.ok(results.some(result => result.status === status))
+    }
+    for (const messages of locales) {
+      assert.ok(messages[page.emptyState.slice('@l10n:'.length)])
+      for (const path of fields) assert.ok(messages['field.'+path.split('.').at(-1)])
+      for (const {status,items} of results) {
+        assert.ok(messages['ui.status.'+status])
+        if (!['ok','partial'].includes(status)) assert.deepEqual(items,[])
+        for (const item of items) {
+          assert.ok(messages['ui.type.'+item.type])
+          const visible = fields.filter(path => path.startsWith('items.')).map(path => item[path.slice(6)])
+          assert.deepEqual(visible,[item.title,item.type])
+        }
+      }
+    }
+    for (const key of ['path','thumbnailLink','text']) {
+      assert.ok(samples.some(c => c.expect === 'deny' && c.output?.items?.some(item => key in item)))
+    }
+  }
 })

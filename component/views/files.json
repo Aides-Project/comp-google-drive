@@ -1,5 +1,21 @@
 {
   "presentationVersion": 4,
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "googledriveagent",
+      "operation": "find",
+      "layout": "list",
+      "fields": ["status", "items.title", "items.type"]
+    },
+    {
+      "mode": "temporary",
+      "connector": "googledriveagent",
+      "operation": "details",
+      "layout": "list",
+      "fields": ["status", "items.title", "items.type"]
+    }
+  ],
   "title": "@l10n:view.files.name",
   "accessibility": "@l10n:view.files.name",
   "emptyState": "@l10n:empty",

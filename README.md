@@ -27,11 +27,11 @@ These steps require a test host approved for interactive Drive access.
 
 **Export the right document.** Search for `Review` in a folder containing a text file and a Google document with that title. Expand each result and use **Check details and version**. For the Google document, choose **Export PDF** if offered. Check the approved output folder on the workspace host and the receipt for `Review.pdf`.
 
-**Search privately.** With a separate **Google Drive for Agent** connection and a local model, try “Find authorized files named Agenda and show the matching titles.” Review the search request. The Agent needs separate approval to read an excerpt.
+**Search privately.** With a separate **Google Drive for Agent** connection and a local model, try “Find authorized files named Agenda and show the matching titles.” Review the search request. After approval, a temporary card on the initiating device shows the status and each visible item’s name and type. You can ask the Agent to check one result’s metadata in the same task. The Agent needs separate approval to read an excerpt.
 
 ## Requirements
 
-The component requires Aides 0.8.1 or later. The client and workspace host must support service v1, file v1 and the driveView v1 protocol. Production installations require an entry in the official signed catalog. GitHub Releases are for reference only. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
+Version 1.1.0 requires Aides 0.8.3 or later. The client and workspace host must support service v1, file v1, driveView v1 and chatSummary v1. Production installations require an entry in the official signed catalog. GitHub Releases are for reference only. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
 
 Use a Google account with access to the selected items. Private Agent tasks also require a local model and a workspace host with Drive MCP access.
 
@@ -57,6 +57,8 @@ Connect **Google Drive for Agent** separately, even when using the same Google a
 
 If your file is missing, use the separate Agent file picker when available. Review the account Google displays before selecting a single file. Aides cannot verify that picker account during selection. Use the matching verified Agent connection for a new private search. A selection does not bind a connection or approve a tool call. If you picked the wrong account, review and revoke the corresponding third-party grant in Google, then check other affected Agent connections.
 
+Only approved searches and metadata checks can supply a card. Partial results may omit files. Cards expire with private access and stay out of saved chat history. They contain no file references, paths, links or excerpts. You cannot open the interactive View, transfer files or run another request from a card.
+
 Review each request. Aides can page through search results, check metadata and read an approved excerpt from one result. File and version references expire with the task. Text in a file is untrusted data. Extracting an excerpt ends tool access for this turn. If Agent access is unavailable or a tool is denied, stop the task. The interactive connection cannot supply a fallback. Only the host can use the dedicated Google Drive MCP service. The Agent has no generic MCP client, raw query access, write access or cache.
 
 ### Recovery and removal
@@ -67,11 +69,11 @@ Review each request. Aides can page through search results, check metadata and r
 
 ## Development
 
-Use Node 24.12 or later and a reviewed Aides components checkout with the Drive contracts. Set AIDES_COMPONENT_CLI to the absolute path of its cli/index.mts. Keep checks and release workflows pinned to the same published revision.
+Use Node 24.12 or later and a reviewed Aides components checkout with the Drive and chatSummary contracts. Set AIDES_COMPONENT_CLI to the absolute path of its cli/index.mts. Keep checks and release workflows pinned to the same published revision.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" publication check
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 for cmd in inspect validate locales test; do node "$AIDES_COMPONENT_CLI" "$cmd" || exit 1; done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
@@ -82,7 +84,7 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 With isolated debug builds, set AIDES_DEBUG_SERVER and AIDES_DESKTOP to absolute executable paths. Use synthetic data only. Repeat the preview with en and zh-Hans for normal, empty, denied and error states.
 
 ~~~sh
-node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/google-drive-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/google-drive-1.1.0.zip
 node "$AIDES_COMPONENT_CLI" preview component views/files.json normal test/fixtures/preview.json zh-Hans
 ~~~
 

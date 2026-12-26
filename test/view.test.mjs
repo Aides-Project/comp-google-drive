@@ -29,7 +29,12 @@ test('The View has one human binding and only reads listings automatically', () 
   assert.deepEqual(page.state, {folder:'', query:'', offset:0, localOffset:0, page:1})
   assert.deepEqual(layout.filter(n => n.id).map(n => n.id), ['query','page','uploads'])
   assert.ok(layout.every(node => !node.reference && !node.documents))
-  assert.equal(JSON.stringify(page).includes('googledriveagent'), false)
+  const {chat, ...interactive} = page
+  assert.equal(JSON.stringify(interactive).includes('googledriveagent'), false)
+  assert.deepEqual(chat, ['find','details'].map(operation => ({
+    mode:'temporary', connector:'googledriveagent', operation,
+    layout:'list', fields:['status','items.title','items.type']
+  })))
 })
 
 test('A row pins the root, level, object and observed version even for duplicate titles', () => {
@@ -120,7 +125,8 @@ test('Translated messages cover visible states, missing translations remain opti
 test('The ZIP has six runtime files and requires both host operations and the Drive client protocol', t => {
   const {dir,run} = project(t)
   const info = run(['inspect'])
-  assert.deepEqual(info.hostRequirements,{service:1,file:1,driveView:1})
+  assert.deepEqual(info.hostRequirements,{service:1,file:1,driveView:1,chatSummary:1})
+  assert.deepEqual(info.chatPages,['views/files.json'])
   assert.equal(info.hostOperations.length,11)
   assert.deepEqual(run(['validate']).files.sort(), [
     'component.json','connector/googledrive.json','connector/googledriveagent.json',
@@ -145,7 +151,13 @@ test('Reject old hosts, caller or origin substitutions, broadened access and pri
     assert.equal(run(['package'],1).ok,false)
     writeFileSync(path, bytes)
   }
-  reject('component.json', m => m.minAidesVersion = '0.8.0')
+  reject('component.json', m => m.minAidesVersion = '0.8.2')
+  reject('views/files.json', p => p.chat[0].mode = 'summary')
+  reject('views/files.json', p => p.chat[1].connector = 'googledrive')
+  reject('views/files.json', p => p.chat[1].action = 'download')
+  reject('views/files.json', p => p.chat[0].fields.push('items.text'))
+  reject('views/files.json', p => p.chat[1].fields.push('items.path'))
+  reject('views/files.json', p => p.chat[1].target = 'files')
   reject('component.json', m => m.views[0].requires = ['connector:googledriveagent'])
   reject('connector/googledrive.json', c => c.operations[0].availability.push('agent'))
   reject('connector/googledrive.json', c => c.operations[0].input.properties.path = {type:'string'})

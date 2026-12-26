@@ -123,5 +123,14 @@
   {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"ok","items":[{"id":"task-reference","version":"task-revision","title":"会议纪要","type":"file","shortcutDetails":{}}]},"expect":"deny"},
   {"connector":"googledriveagent","operation":"extract","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"partial","items":[{"id":"task-reference","version":"task-revision","title":"会议纪要","type":"file","text":"示例摘录","comments":[]}]},"expect":"deny"},
   {"connector":"googledriveagent","operation":"extract","caller":"agent","input":{"id":"task-reference","version":"task-revision","format":"pdf"},"expect":"deny"},
-  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"会议","cursor":"next-reference","pageToken":"unexpected"},"expect":"deny"}
+  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"会议","cursor":"next-reference","pageToken":"unexpected"},"expect":"deny"},
+  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"Agenda"},"output":{"status":"restricted","items":[]},"expect":"accept"},
+  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"Agenda"},"output":{"status":"unavailable","items":[]},"expect":"accept"},
+  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"Agenda"},"output":{"status":"ok","items":[{"id":"task-reference","version":"task-revision","title":"Agenda","type":"file","path":"unexpected"}]},"expect":"deny"},
+  {"connector":"googledriveagent","operation":"find","caller":"agent","input":{"query":"Agenda"},"output":{"status":"ok","items":[{"id":"task-reference","version":"task-revision","title":"Agenda","type":"file","thumbnailLink":"unexpected"}]},"expect":"deny"},
+  {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"empty","items":[]},"expect":"accept"},
+  {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"unavailable","items":[]},"expect":"accept"},
+  {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"rateLimited","items":[]},"expect":"accept"},
+  {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"ok","items":[{"id":"task-reference","version":"task-revision","title":"Agenda","type":"file","path":"unexpected"}]},"expect":"deny"},
+  {"connector":"googledriveagent","operation":"details","caller":"agent","input":{"id":"task-reference","version":"task-revision"},"output":{"status":"ok","items":[{"id":"task-reference","version":"task-revision","title":"Agenda","type":"file","thumbnailLink":"unexpected"}]},"expect":"deny"}
 ]
