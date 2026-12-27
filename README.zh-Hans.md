@@ -31,7 +31,7 @@
 
 ## 使用要求 {#requirements}
 
-组件 1.1.0 要求 Aides 0.8.3 或更高版本，客户端与工作区主机均须支持 service v1、file v1、driveView v1 和 chatSummary v1。正式安装需要官方签名目录中的有效条目。GitHub Release 仅提供版本说明。主机须按用途分别完成 Google 注册审核才能登录。组件包不提供 OAuth 注册信息、凭据或登录表单。
+开发版使用新的 `connectors/` 目录，需要 Aides 0.8.6 或更高版本。客户端与工作区主机均须支持 service v1、file v1、driveView v1 和 chatSummary v1。正式安装需要官方签名目录中的有效条目。GitHub Release 仅提供版本说明。主机须按用途分别完成 Google 注册审核才能登录。组件包不提供 OAuth 注册信息、凭据或登录表单。
 
 请使用有权访问所选项目的 Google 账户。智能体的私密任务还需要本地模型，以及已获准使用 Google Drive MCP 服务的工作区主机。
 

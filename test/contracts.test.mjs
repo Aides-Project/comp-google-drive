@@ -13,7 +13,7 @@ const profiles = {
 
 test('The two connections use the reviewed host profiles with independent callers', () => {
   assert.equal(manifest.id, 'google-drive')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(profiles))
   for (const {id, entry} of manifest.connectors) {
     const source = JSON.parse(readFileSync(new URL('../component/' + entry, import.meta.url)))

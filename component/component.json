@@ -3,7 +3,7 @@
   "id": "google-drive",
   "name": "Google Drive",
   "version": "1.1.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Browse authorized Google Drive files, save copies and export supported documents. Grant Agent access separately.",
   "license": "MIT",
   "keywords": [
@@ -19,13 +19,13 @@
     {
       "id": "googledrive",
       "name": "Google Drive files",
-      "entry": "connector/googledrive.json",
+      "entry": "connectors/googledrive.json",
       "description": "Sign in and choose one authorized file or folder for this Area. Grant access to files on the workspace host separately."
     },
     {
       "id": "googledriveagent",
       "name": "Google Drive for Agent",
-      "entry": "connector/googledriveagent.json",
+      "entry": "connectors/googledriveagent.json",
       "aliases": [
         "Find authorized Google Drive files",
         "搜索已授权的 Google 云端硬盘文件",

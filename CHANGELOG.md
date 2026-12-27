@@ -2,6 +2,12 @@
 
 **Release pending.** The public Aides build lacks the Google registrations for interactive and Agent sign-in. Google Drive has no signed catalog entry.
 
+## Unreleased
+
+### Changed
+
+- Move both Drive connectors to `connectors/`. The new package requires Aides 0.8.6 or later and keeps interactive and Agent permissions separate.
+
 ## 1.1.0
 
 ### Added

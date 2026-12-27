@@ -31,7 +31,7 @@ These steps require a test host approved for interactive Drive access.
 
 ## Requirements
 
-Version 1.1.0 requires Aides 0.8.3 or later. The client and workspace host must support service v1, file v1, driveView v1 and chatSummary v1. Production installations require an entry in the official signed catalog. GitHub Releases are for reference only. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
+The development package requires Aides 0.8.6 or later for the new `connectors/` directory. The client and workspace host must support service v1, file v1, driveView v1 and chatSummary v1. Production installations require an entry in the official signed catalog. GitHub Releases are for reference only. Sign-in is unavailable until Aides has a reviewed Google registration for the selected purpose. The package supplies no OAuth registration, credentials or login form.
 
 Use a Google account with access to the selected items. Private Agent tasks also require a local model and a workspace host with Drive MCP access.
 
